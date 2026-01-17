@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Example</title>
+</head>
+<body>
+<form action="/insert" method="post">
+    <table border="1">
+        <tr>
+            <td><label for="name">Name</label></td>
+            <td><input type="text" name="name" required></td>
+        </tr>
+        <tr>
+            <td><label for="desig">Designation</label></td>
+            <td><input type="text" name="desig" required></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="ADD DATA">
+            </td>
+        </tr>
+    </table>
+</form>
+
+<!-- <form action="/display" method="post"> -->
+    <table border="1">
+        <tr>
+            <th>Eno</th>
+            <th>emp_name</th>
+            <th>emp_desig</th>
+            <th>emp_salary</th>
+            <th>emp_da</th>
+            <th>emp_hra</th>
+            <th>emp_tx</th>
+            <th>emp_ttotal</th>
+            <th>update</th>
+        </tr>
+        {% for row in rows %}
+        <tr>
+            <td>{{row[0]}}</td>
+            <td>{{row[1]}}</td>
+            <td>{{row[2]}}</td>
+            <td>{{row[3]}}</td>
+            <td>{{row[4]}}</td>
+            <td>{{row[5]}}</td>
+            <td>{{row[6]}}</td>
+            <td>{{row[7]}}</td>
+            <td><a href="/up/{{row[0]}}">update</a></td>
+            
+        </tr>
+        {% endfor %}
+    </table>
+<!-- </form> -->
+</body>
+</html>

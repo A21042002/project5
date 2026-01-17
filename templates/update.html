@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/update" method="post">
+         {% for row in rows %}
+    <table border="1">
+        <tr>
+            <th><label for="name">Name</label></th>
+            <input type="hidden" name="eno" value="{{ row[0] }}" required>
+            <td><input type="text" name="name" value="{{ row[1] }}" required></td>
+        </tr>
+        <tr>
+            <th><label for="desig">Designation</label></th>
+            <td><input type="text" name="desig" value="{{ row[2] }}" required></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="update DATA">
+            </td>
+        </tr>
+    </table>
+    {% endfor %}
+</form>
+</body>
+</html>
